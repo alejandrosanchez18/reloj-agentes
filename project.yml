@@ -28,6 +28,7 @@ targets:
       path: Config/Contenedor-Info.plist
       properties:
         CFBundleDisplayName: Agents
+        CFBundlePackageType: APPL
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSWatchOnlyContainer: true
@@ -48,6 +49,7 @@ targets:
       path: Agentes/Info.plist
       properties:
         CFBundleDisplayName: Agents
+        CFBundlePackageType: APPL
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
