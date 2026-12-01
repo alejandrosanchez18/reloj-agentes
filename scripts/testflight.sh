@@ -31,7 +31,8 @@ xcodegen generate --quiet
 NUM=${BUILD_NUM:-$(date -u +%y%m%d%H%M)}
 AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_P8" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
 rm -rf build/Agentes.xcarchive build/export
-xcodebuild -project Agentes.xcodeproj -scheme Agentes -configuration Release -destination 'generic/platform=watchOS' \
+# Se archiva el contenedor de iPhone (AgentesStore), que lleva adentro la app del reloj: el reloj solo no se exporta.
+xcodebuild -project Agentes.xcodeproj -scheme AgentesStore -configuration Release -destination 'generic/platform=iOS' \
   -archivePath build/Agentes.xcarchive CURRENT_PROJECT_VERSION="$NUM" "${AUTH[@]}" archive -quiet
 
 cat >build/export.plist <<EOF

@@ -2,11 +2,42 @@ name: Agentes
 options:
   deploymentTarget:
     watchOS: "10.0"
+    iOS: "17.0"
   createIntermediateGroups: true
 configFiles:
   Debug: Config/Agentes.xcconfig
   Release: Config/Agentes.xcconfig
+settings:
+  base:
+    DEVELOPMENT_TEAM: $(RELOJ_TEAM)
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
 targets:
+  # App Store Connect solo acepta una app de reloj sola dentro de una app de iPhone que nunca corre: el archivo del
+  # reloj a secas sale «genérico» y no se puede exportar. TestFlight archiva este objetivo para iOS; el simulador
+  # sigue usando el esquema Agentes.
+  AgentesStore:
+    type: application.watchapp2-container
+    platform: iOS
+    scheme: {}
+    dependencies:
+      - target: Agentes
+        embed: true
+    info:
+      path: Config/Contenedor-Info.plist
+      properties:
+        CFBundleDisplayName: Agents
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSWatchOnlyContainer: true
+        LSApplicationLaunchProhibited: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RELOJ_BUNDLE_ID)
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
   Agentes:
     type: application
     platform: watchOS
@@ -27,12 +58,10 @@ targets:
         RELOJ_TOKEN: $(RELOJ_TOKEN)
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(RELOJ_BUNDLE_ID)
-        DEVELOPMENT_TEAM: $(RELOJ_TEAM)
-        CODE_SIGN_STYLE: Automatic
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        # Apple pide que el bundle id del reloj empiece con el del contenedor.
+        PRODUCT_BUNDLE_IDENTIFIER: $(RELOJ_BUNDLE_ID).watchkitapp
         GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "4"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
